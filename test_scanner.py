@@ -97,7 +97,7 @@ class LeakGuardTests(unittest.TestCase):
         self.assertEqual(response.status_code, 413)
 
     def test_log_upload_reports_physical_line(self):
-        data = b"first line\\nsecond line with test@example.com"
+        data = b"first line\nsecond line with test@example.com"
         response = self.client.post(
             "/upload",
             data={"file": (io.BytesIO(data), "sample.log")},
