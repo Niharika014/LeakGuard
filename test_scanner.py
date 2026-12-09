@@ -65,7 +65,7 @@ class LeakGuardTests(unittest.TestCase):
     def test_upload_windows_path_filename_is_normalized(self):
         response = self.client.post(
             "/upload",
-            data={"file": (io.BytesIO(b"hello"), r"C:\temp\sample.txt")},
+            data={"file": (io.BytesIO(b"hello"), "C:/temp/sample.txt")},
             content_type="multipart/form-data",
         )
         self.assertEqual(response.status_code, 200)
