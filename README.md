@@ -48,6 +48,16 @@ Open this address in your browser:
 
 Keep the terminal window open while using the website. Press `Ctrl + C` in the terminal to stop the server.
 
+## Automated tests
+
+Run the regression suite locally:
+
+```bash
+python -m unittest -v
+```
+
+GitHub Actions runs the suite on Python 3.10, 3.11 and 3.12 for pushes to `main` and pull requests. Tests cover detection rules, masked API output, line locations, upload validation, filename normalization, dashboard rendering and input/upload limits.
+
 ## How to use
 
 1. Open the dashboard.
