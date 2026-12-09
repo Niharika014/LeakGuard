@@ -1,0 +1,6 @@
+LeakGuard synthetic demonstration document
+Line 2: Contact: demo.user@example.com
+Line 3: Phone: +91 9876543210
+Line 4: API_KEY=DEMO_ONLY_NOT_A_REAL_KEY
+Line 5: Server IP: 192.168.1.25
+Line 6: This confidential sample mentions a medical record.
