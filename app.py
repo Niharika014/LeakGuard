@@ -306,7 +306,7 @@ def upload():
     uploaded = request.files.get("file")
     if uploaded is None or not uploaded.filename:
         return jsonify({"error": "Choose a file before scanning."}), 400
-    filename = uploaded.filename.replace("\\", "/").split("/")[-1]
+    filename = re.split(r"[\\/]+", uploaded.filename)[-1]
     filename = re.sub(r"^[A-Za-z]:", "", filename).lstrip("/")
     if not filename or filename in {".", ".."}:
         return jsonify({"error": "Invalid filename."}), 400
