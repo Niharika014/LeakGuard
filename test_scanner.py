@@ -73,5 +73,42 @@ class LeakGuardTests(unittest.TestCase):
 
 
 
+    def test_dashboard_renders(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Sensitive Data Scanner", response.data)
+
+    def test_scan_endpoint_caps_input_length(self):
+        response = self.client.post("/scan", json={"text": "a" * 100_500})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["characters"], 100_000)
+
+    def test_upload_requires_file(self):
+        response = self.client.post("/upload", data={}, content_type="multipart/form-data")
+        self.assertEqual(response.status_code, 400)
+
+    def test_upload_rejects_oversized_request(self):
+        payload = b"x" * (10 * 1024 * 1024 + 1)
+        response = self.client.post(
+            "/upload",
+            data={"file": (io.BytesIO(payload), "large.txt")},
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 413)
+
+    def test_log_upload_reports_physical_line(self):
+        data = b"first line\\nsecond line with test@example.com"
+        response = self.client.post(
+            "/upload",
+            data={"file": (io.BytesIO(data), "sample.log")},
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(any(
+            item["type"] == "Email address" and item["location"] == "Line 2"
+            for item in response.get_json()["findings"]
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
