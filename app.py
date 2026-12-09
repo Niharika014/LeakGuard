@@ -260,12 +260,17 @@ def scan_document_segments(segments):
     findings = []
     for segment_index, segment in enumerate(segments):
         text = segment["text"]
-        for item in scan_text(text):
-            item["location"] = segment["location"]
-            item["source"] = segment["source"]
-            item["line"] = None
-            item.pop("context", None)
-            item.pop("excerpt", None)
+        segment_findings = scan_text(text)
+        if segment["source"] in {"TXT", "LOG"} and segment["location"] == "Text file":
+            add_text_locations(text, segment_findings, source_label=segment["source"])
+        else:
+            for item in segment_findings:
+                item["location"] = segment["location"]
+                item["source"] = segment["source"]
+                item["line"] = None
+                item.pop("context", None)
+                item.pop("excerpt", None)
+        for item in segment_findings:
             item["segment_index"] = segment_index
             findings.append(item)
     return findings
@@ -302,6 +307,7 @@ def upload():
     if uploaded is None or not uploaded.filename:
         return jsonify({"error": "Choose a file before scanning."}), 400
     filename = uploaded.filename.replace("\\", "/").split("/")[-1]
+    filename = re.sub(r"^[A-Za-z]:", "", filename).lstrip("/")
     if not filename or filename in {".", ".."}:
         return jsonify({"error": "Invalid filename."}), 400
     try:
