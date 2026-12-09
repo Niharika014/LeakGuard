@@ -10,7 +10,6 @@ from werkzeug.exceptions import RequestEntityTooLarge
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload limit
 app.config["JSON_SORT_KEYS"] = False
-app.config["JSON_SORT_KEYS"] = False
 
 ALLOWED_EXTENSIONS = {".txt", ".log", ".csv", ".pdf", ".docx", ".xlsx"}
 
